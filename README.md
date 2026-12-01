@@ -67,7 +67,7 @@ The current production site is published with Sites. `.openai/hosting.json` iden
 
 ## Privacy and data handling
 
-Photos are decoded and resized locally, held in tab memory, and passed locally to the AI worker. The app makes no photo upload, analytics, or tracking requests. The model and runtime download as ordinary GET requests; providers and hosting infrastructure can receive connection metadata such as IP addresses. Model weights may be cached by the browser. There is no app-level photo persistence, localStorage, database, or backend.
+Photos are decoded and resized locally, held in tab memory, and passed locally to the AI worker. The app makes no photo upload, analytics, or tracking requests. The model and runtime download as ordinary GET requests; providers and hosting infrastructure can receive connection metadata such as IP addresses. The production host also injects a Cloudflare browser-security check that can POST security telemetry to its own `/cdn-cgi/challenge-platform/` endpoint; this is separate from the application and does not upload the selected photo. Model weights may be cached by the browser. There is no app-level photo persistence, localStorage, database, or backend.
 
 Closing/refreshing the tab discards unsaved edits. Downloaded project JSON files contain photos and text and should be treated as private. Clearing a project does not delete files already downloaded to your device. Image resizing strips original metadata from exported project photos.
 
@@ -87,7 +87,7 @@ This is a working **photo-based keepsake MVP**, not a full generative video serv
 
 ## Validation
 
-Local Chrome checks exercise actual file upload, captions, reorder, consent gating, preview playback, PNG export, project save/reopen, malformed project rejection, bad upload rejection, video recording, cancellation, and narrow-screen overflow. A separate test performs real model inference and asserts that no non-GET network requests were made. Video validation decodes the exported file and checks duration, dimensions, and audio/video bytes.
+Local Chrome checks exercise actual file upload, captions, reorder, consent gating, preview playback, PNG export, project save/reopen, malformed project rejection, bad upload rejection, video recording, cancellation, and narrow-screen overflow. A separate test performs real model inference and asserts that the application makes no non-GET requests and that no image data appears in POST bodies. Host-managed Cloudflare security-check requests are classified separately. Video validation decodes the exported file and checks duration, dimensions, and audio/video bytes.
 
 ## Credits and license
 
