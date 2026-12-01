@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+await page.goto('http://localhost:5173');await page.addStyleTag({content:'html{scroll-behavior:auto!important}'});
+await page.screenshot({path:'test-results/mobile-hero.png'});
+await page.locator('#sample-button').click();await page.waitForFunction(()=>document.querySelectorAll('.photo-item').length===2);
+await page.locator('#studio').scrollIntoViewIfNeeded();await page.waitForTimeout(200);await page.screenshot({path:'test-results/mobile-studio.png'});
+await page.locator('.preview-panel').scrollIntoViewIfNeeded();await page.waitForTimeout(200);await page.screenshot({path:'test-results/mobile-preview.png'});
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+console.log(await page.evaluate(()=>({headers:document.querySelectorAll('.header').length,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,canvas:document.querySelector('canvas').getBoundingClientRect().width})));
+await browser.close();

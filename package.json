@@ -1,0 +1,8 @@
+{
+  "name": "still-here-memories",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "python3 -m http.server 5173 --directory dist", "check": "node --check dist/app.js && node --check dist/depth-worker.js", "test": "node tests/smoke.mjs"},
+  "devDependencies": {"playwright": "1.51.1"}
+}
